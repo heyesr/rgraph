@@ -124,12 +124,13 @@
             // Loop thru the rows
             for (var i=0; i<rows.length; ++i) {
                 
-                var row = rows[i].getElementsByTagName('td');
+//var row = rows[i].getElementsByTagName('td');
+                var row = rows[i].querySelectorAll('td,th');
                 
-                // Get the headers if there's no td cell
-                if (!row.length) {
-                    var row = rows[i].getElementsByTagName('th');
-                }
+// Get the headers if there's no td cell
+//if (!row.length) {
+//    var row = rows[i].getElementsByTagName('th');
+//}
                 
                 // Create a row in the data array
                 this.data[i] = [];
@@ -137,13 +138,13 @@
                 // Loop thru the cells in the row
                 for (var j=0; j<row.length; ++j) {
                     var cell = row[j];
-                    var data = cell.innerHTML;
+                    var data = cell.innerHTML.trim();
                     
                     // Convert the cell data to a number if it'as numeric
                     if (data.match(/^[ 0-9]+$/)) {
-                        data = parseInt(data.trim());
+                        data = parseInt(data);
                     } else if (data.match(/^[ 0-9.]+$/)) {
-                        data = parseFloat(data.trim());
+                        data = parseFloat(data);
                     }
                     
                     this.data[i][j] = data;
