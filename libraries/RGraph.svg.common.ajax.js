@@ -123,6 +123,7 @@
     // @param url string The URL to fetch
     // @param callback function Your callback function (which is passed the number as an argument)
     //
+    RGraph.SVG.AJAX.number    =
     RGraph.SVG.AJAX.getNumber = function (url, callback)
     {
         RGraph.SVG.AJAX(url, function ()
@@ -148,6 +149,7 @@
     // @param url string The URL to fetch
     // @param callback function Your callback function (which is passed the string as an argument)
     //
+    RGraph.SVG.AJAX.string    =
     RGraph.SVG.AJAX.getString = function (url, callback)
     {
         RGraph.SVG.AJAX(url, function ()
@@ -173,6 +175,7 @@
     // @param url string The URL to fetch
     // @param callback function Your callback function (which is passed the JSON object as an argument)
     //
+    RGraph.SVG.AJAX.json =
     RGraph.SVG.AJAX.getJSON = function (url, callback)
     {
         RGraph.SVG.AJAX(url, function ()
@@ -199,6 +202,7 @@
     // @param url string The URL to fetch
     // @param callback function Your callback function (which is passed the CSV/array as an argument)
     //
+    RGraph.SVG.AJAX.csv    =
     RGraph.SVG.AJAX.getCSV = function (url, callback)
     {
         var seperator = (typeof arguments[2] === 'string'  ? arguments[2] : ','),

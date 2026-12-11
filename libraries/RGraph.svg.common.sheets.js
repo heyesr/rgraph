@@ -18,6 +18,7 @@
 // Module pattern
 (function (win, doc, undefined)
 {
+    RGraph.SVG.Sheets =
     RGraph.Sheets = function (oauth, key, worksheet, callback = null)
     {
         // Allow three args to be given as well as four

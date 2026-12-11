@@ -120,7 +120,6 @@
                 //
                 // Draw the blob of color (accounting for it being an array first)
                 //
-
                 var shape = properties.keyColorShape;
 
                 if (typeof shape === 'object') {

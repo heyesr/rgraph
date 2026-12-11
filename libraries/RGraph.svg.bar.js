@@ -353,6 +353,7 @@
             keyLabelsItalic:  null,
             keyLabelsFont:    null,
             
+            adjustable:       false,            
             clip:             null,
             zoom:             false,
             events:           {},

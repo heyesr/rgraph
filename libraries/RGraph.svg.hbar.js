@@ -404,6 +404,7 @@
             variantDumbbellEndLeftRadius:   null,
             variantDumbbellEndRightRadius:  null,
 
+            adjustable:                     false,
             clip:                           null,
             responsive:                     null,
             zoom:                           false,
@@ -839,6 +840,194 @@
             // text: property.
             //
             RGraph.SVG.addCustomText(this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            //
+            // Add the ajusting event listeners
+            //
+            if (properties.adjustable) {
+                
+                this.adjusting_mousedown = false;
+                var obj = this;
+                
+                //
+                // Set the parent of the SVG tag (the DIV tag)
+                // to have the pointer-events CSS property to
+                // none so that there's no selection oddities
+                //
+                this.svg.style.pointerEvents = 'none';
+
+
+
+                //
+                // Fix the scale
+                //
+                this.properties.xaxisScaleMax = this.scale.max;
+
+
+
+
+
+
+
+                //
+                // The main function that updates the SVG <rect>
+                // element
+                //
+                RGraph.SVG.HBar.adjusting_mousemove_chart_update_function = function (opt)
+                {
+
+                    if (!opt || !opt.object) {
+                        return;
+                    }
+
+                    var index     = opt.object.getIndexByY(opt.event);
+                    var x         = opt.event.offsetY;
+                    var value     = opt.object.getValue(window.event);
+                    var yaxisX    = opt.object.width - opt.object.get('marginLeft');
+                    var barWidth = opt.object.getWidth(value);
+
+
+                    if (RGraph.SVG.isNumber(index)) {
+
+                        //
+                        // Update the objects data
+                        //
+                        var data_index    = parseInt(opt.object.coords[index].element.getAttribute('data-index'));
+                        var data_subindex = parseInt(opt.object.coords[index].element.getAttribute('data-subindex'));
+
+                        // Grouped chart
+                        if (RGraph.SVG.isNumber(data_subindex) && data_subindex >= 0) {
+                            opt.object.data[data_index][data_subindex] = value;
+
+                        // Regular chart
+                        } else {
+                            opt.object.data[data_index] = value;
+                        }
+                        
+                        opt.object.coords[index].element.setAttribute('data-value',value);
+                    }
+                };
+
+
+
+
+
+                RGraph.SVG.runOnce('svg-hbar-adjusting-svg-mousedown-listener-' + this.uid, function ()
+                {
+                    obj.container.addEventListener('mousedown', function (e)
+                    {
+                        var index = obj.getIndexByY(e);
+    
+                        if (obj.coords && obj.coords[index]) {
+                            obj.adjusting_mousedown = {
+                                object:  obj,
+                                element: obj.coords[index].element,
+                                index:   index,
+                                event:   e
+                            };
+                            
+                            // Add this so that people can get the
+                            // details of the adjusting if they need
+                            // to
+                            obj.adjusting_mousedown_last = obj.adjusting_mousedown;
+                            
+                            // Fire the adjustbegin event
+                            RGraph.SVG.fireCustomEvent(obj, 'adjustbegin');
+                        }
+    
+                        RGraph.SVG.HBar.adjusting_mousemove_chart_update_function(obj.adjusting_mousedown);
+
+                        //
+                        // Redraw the SVG
+                        //
+                        var tmp = obj.adjusting_mousedown;
+                        RGraph.SVG.redraw(obj.svg);
+                        obj.adjusting_mousedown = tmp;
+    
+                    }, false);
+                });
+
+
+
+
+
+
+
+                RGraph.SVG.runOnce('svg-hbar-adjusting-svg-mousemove-listener-' + this.uid, function ()
+                {
+                    obj.container.addEventListener('mousemove', function (e)
+                    {
+                        if (obj.adjusting_mousedown) {
+
+                            RGraph.SVG.HBar.adjusting_mousemove_chart_update_function(obj.adjusting_mousedown);
+
+                            var tmp = obj.adjusting_mousedown;
+                            obj.adjusting_mousedown = null;
+                            RGraph.SVG.redraw(obj.svg);
+
+                            obj.adjusting_mousedown = tmp;
+    
+                            obj.adjusting_mousedown_last = {
+                                object:  obj,
+                                element: obj.coords[tmp.index].element,
+                                event:   e
+                            };
+
+                            // Fire the adjust event
+                            RGraph.SVG.fireCustomEvent(obj, 'adjust');
+                        }
+                    }, false);
+                });
+
+
+
+                RGraph.SVG.runOnce('svg-hbar-adjusting-window-mouseup-listener-' + this.id, function ()
+                {
+                    window.addEventListener('mouseup', function (e)
+                    {
+                        for (let i=0,objects=RGraph.SVG.OR.objects; i<objects.length; ++i) {
+                            if (objects[i].adjusting_mousedown) {
+                                // Fire the beforedraw event
+                                RGraph.SVG.fireCustomEvent(objects[i], 'adjustend');
+                                objects[i].adjusting_mousedown = false;
+                            }
+                        }
+                    }, false);
+                });
+            }// End adjusting
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1563,6 +1752,72 @@
 
 
         //
+        // This function can be used to retrieve the relevant index
+        // based on the given X coordinate
+        // 
+        // @param int x The X coordinate
+        //
+        this.getIndexByY = function (e)
+        {
+            var y = e.offsetY;
+
+            // Go thru the coords looking for an element wich
+            // fits the Y coord (if any).
+            for (let i=0; i<this.coords.length; ++i) {
+                if (y >= this.coords[i].y && y <= (this.coords[i].y + this.coords[i].height)  ) {
+                    return i;
+                }
+            }
+            
+            return null;
+        };
+
+
+
+
+
+
+
+
+        //
+        // This function can be used to retrieve the value for the
+        // given coordinate.
+        // 
+        // @param int e The event object
+        //
+        this.getValue = function (e)
+        {
+            var graphWidth = this.width - this.properties.marginLeft - this.properties.marginRight;
+
+
+            if (this.mirrorScale) {
+                var coordX = e.offsetX - this.properties.marginLeft - (graphWidth/2);
+                var value  = ((coordX/(graphWidth / 2)) / 2) * (this.scale.max - this.min);
+
+            } else if (properties.xaxisScaleMax === 0 && properties.xaxisScaleMin < 0) {
+                var coordX = graphWidth - (e.offsetX - this.properties.marginLeft);
+                var value  = ((this.scale.max - this.min) / graphWidth) * coordX;
+                    value  = -1 * value;
+
+            } else {
+                var coordX = e.offsetX - this.properties.marginLeft;
+                var value  = (((this.scale.max - this.scale.min) / graphWidth) * coordX) + this.scale.min;
+            }
+            // Constrain the value to the maximum and minimum
+            if (value > this.scale.max) value = this.scale.max;
+            if (value < this.scale.min) value = this.scale.min;
+
+            return value;
+        };
+
+
+
+
+
+
+
+
+        //
         // This function can be used to highlight a bar on the chart
         // 
         // @param object rect The rectangle to highlight
@@ -1740,16 +1995,16 @@
                     });
 
                     var x      = (value >= 0)
-                                   ? (parseFloat(this.coords[i].element.getAttribute('x')) + 7 + properties.labelsAboveOffsetx)
-                                   : parseFloat(this.coords[i].element.getAttribute('x') - 7 - properties.labelsAboveOffsetx),
-                        y      = parseFloat(this.coords[i].element.getAttribute('y')) + parseFloat(this.coords[i].element.getAttribute('height') / 2) + properties.labelsAboveOffsety,
+                                   ? (parseFloat(this.coords[i].element.getAttribute('x')) + 7)
+                                   : parseFloat(this.coords[i].element.getAttribute('x') - 7),
+                        y      = parseFloat(this.coords[i].element.getAttribute('y')) + parseFloat(this.coords[i].element.getAttribute('height') / 2),
                         width  = dimensions[0],
                         height = dimensions[1],
                         halign = (value >= 0) ? 'left': 'right';
 
                     // Corner case
                     if (properties.yaxisPosition === 'left' && properties.grouping === 'grouped') {
-                        x = parseFloat(this.coords[i].element.getAttribute('x')) + parseFloat(this.coords[i].element.getAttribute('width')) + 7 + properties.labelsAboveOffsetx
+                        x = parseFloat(this.coords[i].element.getAttribute('x')) + parseFloat(this.coords[i].element.getAttribute('width')) + 7
                     }
 
 
@@ -1760,8 +2015,8 @@
                     // ADjust the values if the Y axis is on the RHS
                     if (properties.yaxisPosition === 'right') {
                         x = (value >= 0)
-                            ? (parseFloat(this.coords[i].element.getAttribute('x')) - 7 - properties.labelsAboveOffsetx)
-                            : parseFloat(this.coords[i].element.getAttribute('x') + 7 + properties.labelsAboveOffsetx),
+                            ? (parseFloat(this.coords[i].element.getAttribute('x')) - 7)
+                            : parseFloat(this.coords[i].element.getAttribute('x') + 7),
                         halign = (value >= 0) ? 'right': 'left';
                     
                     // Special case for an oddity
@@ -1825,6 +2080,19 @@
                     if (properties.grouping === 'stacked' && typeof this.data[indexes[0]] === 'number' && properties.yaxisPosition === 'left') {
                         x += parseInt(this.coords[i].element.getAttribute('width'));
                     }
+                    
+                    // Another corner case:
+                    // X max = 0
+                    // X min = negative
+                    // Ergo, X axis is on the RHS
+                    if (properties.xaxisScaleMax === 0 && properties.xaxisScaleMin < 0) {
+                        halign = 'right';
+                        x = this.width
+                                - properties.marginRight
+                                - parseInt(this.coords[i].element.getAttribute('width'))
+                                - 5;
+                    }
+
 
                     // Horizontal alignment
                     if (typeof properties.labelsAboveHalign === 'string') {
@@ -1839,8 +2107,8 @@
                         
                         text:       str,
                         
-                        x:          x,
-                        y:          y,
+                        x:          x + properties.labelsAboveOffsetx,
+                        y:          y + properties.labelsAboveOffsety,
                         
                         halign:     halign,
                         valign:     valign,

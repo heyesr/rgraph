@@ -682,7 +682,7 @@
             text: '<div style="display: flex; align-items: center"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" enable-background="new 0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="m32 2c-16.568 0-30 13.432-30 30s13.432 30 30 30 30-13.432 30-30-13.432-30-30-30m5.513 44.508l-5.514-9.894-5.825 9.894h-7.048l9.331-14.783-8.878-14.232h7.244l5.175 9.449 5.317-9.449h7.008l-8.878 13.996 9.429 15.02h-7.361z" fill="#ff0000"/></svg>&nbsp;<span style="color: #f00; font-weight: bold; font-size: 18pt">Error</span></div>'
                     + properties.text,
                 
-                dialog: {
+            dialog: {
                 style: [
                     '{min-width: 300px;}',
                     ', button {font-size: 20pt;}',

@@ -18,7 +18,7 @@
     
         <table id="myTable">
             <tr>
-                <th></th>
+                <td></td>
                 <th>Figure 1</th>
                 <th>Figure 2</th>
                 <th>Figure 3</th>
@@ -87,12 +87,15 @@
     <script>
         RGraph.SVG.HTMLTable('myTable', function (table)
         {
-            var data = table.column(2, 1);
+            var data   = table.column(2, 1);
+            var labels = table.column(0, 1);
 
             var bar = new RGraph.SVG.Bar({
                 id: 'chart-container',
                 data: data,
                 options:{
+                    labelsAbove: true,
+                    xaxisLabels: labels,
                     marginInner: 25,
                     style: [
                         'table {font-family: Arial;border: 1px solid #aaa;line-height: 25px;}',

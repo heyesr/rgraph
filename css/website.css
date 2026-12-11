@@ -729,114 +729,72 @@ ul#front-page-data-import-tools-list li > div div {
     line-height: 20px !important;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 div#front-page-download-buttons {
     font-weight: bold;
     font-style: italic;
     font-size: 26pt;
     text-align: center;
+    display: grid;
+    margin-left: 100px;
+    margin-right: 100px;
 }
 
-div#front-page-download-buttons div:first-child {
-    display: inline-block;
-}
-
-div#front-page-download-buttons ul {
-    margin: 0;
-    padding-left: 0;
-}
-
-div#front-page-download-buttons ul li {
-    display: inline;
-}
-
-div#front-page-download-buttons span#download-button {
+div#front-page-download-buttons span#download-button,
+div#front-page-download-buttons span#front-page-setup-demos-button,
+div#front-page-download-buttons span#front-page-github-button,
+div#front-page-download-buttons span#front-page-get-started-button {
     display: inline-block;
     padding: 15px;
     border-radius: 5px;
     color: white;
-    z-index: 1;
-    position: relative;
-    margin: -10px 10px 10px 10px;
-    background-color: #0b0;
-    width: 200px;
+    width: clamp(100px, 200px, 200px);
     line-height: 45px;
+    margin: 10px;
 }
 
-div#front-page-download-buttons span#front-page-setup-introduction-button {
-    display: inline-block;
-    padding: 15px;
-    border-radius: 5px;
-    color: white;
-    z-index: 1;
-    position: relative;
-    margin: 10px 10px 10px 10px;
-    background-color: #f00;
-    -background-image: linear-gradient(225deg, #c00, #f00);
-    transition: transform linear .25s;
-    width: 200px;
-    line-height: 45px;
-}
+div#front-page-download-buttons span#download-button {background-color: #0b0a;}
+div#front-page-download-buttons span#front-page-setup-demos-button {background-color: #f00a;}
+div#front-page-download-buttons span#front-page-github-button {background-color: #000a;}
+div#front-page-download-buttons span#front-page-get-started-button {background-color: #00fa;}
 
-div#front-page-download-buttons span#front-page-setup-donate-button {
-    display: inline-block;
-    padding: 15px;
-    border-radius: 5px;
-    color: white;
-    z-index: 1;
-    position: relative;
-    margin: 10px 10px 10px 10px;
-    background-image: linear-gradient(225deg, #36A2EB, #66f);
-    transition: transform linear .25s;
-    width: 150px;
-}
 
-div#front-page-download-buttons span#front-page-setup-download-button {
-    display: inline-block;
-    padding: 15px;
-    border-radius: 5px;
-    color: white;
-    z-index: 1;
-    position: relative;
-    margin: 10px 10px 10px 10px;
-    background-image: linear-gradient(225deg, #4BC0C0, #4BC0C0);
-    transition: transform linear .25s;
-    width: 200px;
-    display: inline-block;
-}
 
-div#front-page-download-buttons span#front-page-github-button {
-    display: inline-block;
-    padding: 15px;
-    border-radius: 5px;
-    color: white;
-    z-index: 1;
-    position: relative;
-    margin: 10px 10px 10px 10px;
-    background-image: linear-gradient(225deg, gray, #ccc);
-    transition: transform linear .25s;
-    width: 200px;
-}
 
-div#front-page-download-buttons span#front-page-interactive-button {
-    display: inline-block;
-    padding: 15px;
-    border-radius: 5px;
-    color: white;
-    z-index: 1;
-    position: relative;
-    margin: 10px 10px 10px 10px;
-    background-image: linear-gradient(225deg, blue, #ccc);
-    transition: transform linear .25s;
-    width: 200px;
-}
 
-div#front-page-download-buttons span#front-page-interactive-button:hover,
-div#front-page-download-buttons span#front-page-github-button:hover,
-div#front-page-download-buttons span#download-button:hover,
-div#front-page-download-buttons span#front-page-setup-donate-button:hover,
-div#front-page-download-buttons span#front-page-setup-introduction-button:hover {
-    transform: scale(var(--scale-factor));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 div#front-page-50-howto-guides-container {
     max-width: 1000px;
@@ -872,6 +830,13 @@ ul#front-page-advantages-list {
     line-height: 45px;
     font-size: 54px;
     color: black;
+}
+ul#front-page-advantages-list div {
+    color: #aaa;
+    margin-left: 60px;
+    font-size: 20pt;
+    line-height: 30px;
+    margin-top: 10px;
 }
 
 span#download-button,
@@ -1439,4 +1404,16 @@ div.page-video p.intro {
 }
 div.page-video p:not(.intro) {
     font-style:italic;
+}
+
+
+.readaloud-container {
+    float: right;
+    font-size: 10pt;
+    text-align: center;
+    color: gray;
+    font-style: italic;
+    line-height: 25px;
+    background-color: white;
+    margin-top: 15px;
 }
