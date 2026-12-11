@@ -1,0 +1,63 @@
+<!DOCTYPE html >
+<html>
+<head>
+    <link rel="stylesheet" href="demos.css" type="text/css" media="screen" />
+    <script src="../libraries/RGraph.common.core.js" ></script>
+    <script src="../libraries/RGraph.datagrid.js" ></script>
+    <script src="demos.js" ></script>
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+    <h1>A basic example of a static datagrid</h1>
+    
+    <div id="rgraph-demo-html">
+        <div id="myGrid" style="width: 800px; margin-left: auto; margin-right: auto"></div>
+    </div>
+    
+    <script>
+        //
+        // Using the DOMContentLoaded event is not necessary but
+        // is used in the RGraph demo pages due to a quirk of the
+        // source generating code.
+        //
+        document.addEventListener('DOMContentLoaded', function ()
+        {
+            new RGraph.Datagrid({
+                id: 'myGrid',
+                data: [
+                    ['2045 Portfolio','7.33%','N/A',  'N/A', '9.7',  '0.285'],
+                    ['2042 Portfolio','6.76', '17.31','N/A', '14.32','0.296'],
+                    ['2039 Portfolio','6.46', '16.57','6.89','8.87', '0.287'],
+                    ['2036 Portfolio','5.67', '15.05','6.32','8.42', '0.269'],
+                    ['2033 Portfolio','5.17', '13.64','5.73','6.84', '0.243'],
+                    ['2030 Portfolio','3.62', '11.06','4.52','6.55', '0.199'],
+                    ['2027 Portfolio','2.53', '7.83', '2.91','4.96', '0.135'],
+                    ['2024 Portfolio','3.39', '5.10', '1.95','4.68', '0.079']
+                ],
+                options: {
+                    columnsHeaders: [
+                        'Investment portfolio',
+                        'YTD Return',
+                        '1 Year',
+                        '2 Year',
+                        '3 Year',
+                        'Since inception'
+                    ],
+                    sortable: false,
+                    paging: false,
+                    columnsWidths: [200,,,,,200],
+                    style: [
+                        'th div {background-color: #BFCEDB;}',
+                        'tbody td div {text-align: center;}',
+                        'tbody td:nth-child(1) div {font-weight: bold;}',
+                        'thead th:nth-child(2) div {overflow: visible !important;}'
+                    ]
+                }
+            }).draw();
+        });
+    </script>
+    
+    <script>showSource()</script>
+    
+</body>
+</html>

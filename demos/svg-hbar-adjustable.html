@@ -1,0 +1,105 @@
+<!DOCTYPE html >
+<html>
+<head>
+    <link rel="stylesheet" href="demos.css" type="text/css" media="screen" />
+    <script src="../libraries/RGraph.svg.common.core.js" ></script>
+    <script src="../libraries/RGraph.svg.hbar.js" ></script>
+    <script src="demos.js" ></script>
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+    <h1>An adjustable SVG Horizontal Bar chart</h1>
+    
+    <div id="rgraph-demo-html">
+        <div id="chart-container1" style="width: 750px; height: 300px"></div>
+        <div id="chart-container1a" style="width: 750px; height: 300px"></div>
+        <div id="chart-container2" style="width: 750px; height: 300px"></div>
+        <div id="chart-container3" style="width: 750px; height: 300px"></div>
+    </div>
+
+    <script>
+        new RGraph.SVG.HBar({
+            id: 'chart-container1',
+            data: [3000, 2500, 2000, 1500, 1000],
+            options: {
+                labelsAbove: true,
+                yaxisLabels: ['2005','2004', '2003', '2002','2001'],
+                colorsSequential: true,
+                marginInner: 10,
+                marginRight: 50,
+                adjustable: true,
+                events: {
+                    adjustend: function (obj)
+                    {
+                        // ...
+                    }
+                }
+            }
+        }).draw();
+
+        new RGraph.SVG.HBar({
+            id: 'chart-container1a',
+            data: [2650, 2300, 1950, 1600, 1350],
+            options: {
+                labelsAbove: true,
+                xaxisScaleMax: 5000,
+                yaxisLabels: ['2005','2004', '2003', '2002','2001'],
+                colorsSequential: true,
+                marginInner: 10,
+                adjustable: true,
+                events: {
+                    adjustend: function (obj)
+                    {
+                        // ...
+                    }
+                }
+            }
+        }).draw();
+
+        new RGraph.SVG.HBar({
+            id: 'chart-container2',
+            data: [-1500, -1000, -500, 0, 500,1000,1500],
+            options: {
+                labelsAbove: true,
+                xaxisScaleMax: 1500,
+                xaxisScaleMin: 'mirror',
+                yaxisLabels: ['2005','2004', '2003', '2002','2001','2000','1999'],
+                colorsSequential: true,
+                marginInner: 3,
+                adjustable: true,
+                events: {
+                    adjustend: function (obj)
+                    {
+                        // ...
+                    }
+                }
+            }
+        }).draw();
+        new RGraph.SVG.HBar({
+            id: 'chart-container3',
+            data: [-3000, -2500, -2000, -1500, -1000, -500,0],
+            options: {
+                labelsAbove: true,
+                xaxisScaleMin: -3000,
+                xaxisScaleMax: 0,
+                yaxisLabels: ['2005','2004', '2003', '2002','2001','2000','1999'],
+                colorsSequential: true,
+                marginInner: 3,
+                marginLeft: 15,
+                marginLeftAuto: false,
+                marginRight: 100,
+                adjustable: true,
+                events: {
+                    adjustend: function (obj)
+                    {
+                        // ...
+                    }
+                }
+            }
+        }).draw();
+    </script>
+
+    <script>showSource()</script>
+
+</body>
+</html>
