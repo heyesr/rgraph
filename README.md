@@ -1,13 +1,32 @@
 <h1 align="center">RGraph: Beautiful javascript charts for websites</h1>
 
-RGraph is an Open Source JavaScript charts library built for websites. It was started in 2008 and was initially
-canvas only.
+<p>
+    RGraph is a Free and  Open Source JavaScript charts library built
+    for websites. It was started in 2008 and was initially canvas only.
+</p>
 
-Now it has support for over 60 responsive chart types across SVG and canvas, multiple data source import
-capability (including CSV files, Google Sheets, AJAX and documentation for using server data), animations,
-JSON and AJAX support and more besides. RGraph is licensed using the GPLv2 and an inexpensive commercial license. When it was started  in 2008 it used SVN for source control and was moved on to GitHub in 2021.
 
-<br clear="all" />
+
+<p>
+    It now has support for over 40 responsive chart types using both SVG
+    and canvas, can import data from multiple sources (including CSV
+    files, Google Sheets, AJAX and has documentation for using server
+    data), supports animations and JSON and has lots more besides.
+</p>
+
+
+
+<p>
+    RGraph is licensed using the very permissive MIT license, so it is
+    100% free to use for any purpose.
+</p>
+
+<p>
+    When it was started in 2008, it used SVN for source control and was
+    moved to GitHub in 2021.
+</p>
+
+
     
 <p>Links point to the RGraph website</p>
   
@@ -19,6 +38,7 @@ JSON and AJAX support and more besides. RGraph is licensed using the GPLv2 and a
   <li><a href="https://www.rgraph.net/demos/index.html" target="_blank"><b>Demos of charts</b></a></li>
   <li><a href="https://www.rgraph.net/blog/index.html"  target="_blank">News and updates</a></li>
   <li><a href="https://www.rgraph.net/about.html" target="_blank">About RGraph and its author</a></li>
+  <li><a href="https://www.rgraph.net/sponsor.html" target="_blank">Sponsor the RGraph project</a></li>
   <li><a href="https://www.rgraph.net/forum/index.html" target="_blank">Get help with RGraph</a></li>
 </ul>
 

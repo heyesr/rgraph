@@ -1,14 +1,16 @@
-    // o---------------------------------------------------------------------------o
-    // | This file is part of the RGraph package - you can learn more at:          |
-    // |                                                                           |
-    // |                           https://www.rgraph.net                          |
-    // |                                                                           |
-    // | RGraph is dual-licensed under the Open Source GPL license. This means     |
-    // | that it's free to use for any purpose. The GPL license does have          |
-    // | consequences on the license of the software that you include it in,       |
-    // | however. If this is not desirable, then there's an inexpensive commercial |
-    // | license option available. See the RGraph website for more details.        |
-    // o---------------------------------------------------------------------------o
+    // o--------------------------------------------------------o
+    // | This file is part of the RGraph package - you can      |
+    // | learn more at:                                         |
+    // |                                                        |
+    // |              https://www.rgraph.net                    |
+    // |                                                        |
+    // | RGraph is 100% Free and Open Source software, licensed |
+    // | with the MIT license. This license permits you to do   |
+    // | anything you like with the code without having to pay  |
+    // | anything or any other restrictions.                    |
+    // |                                                        |
+    // |                         Enjoy!                         |
+    // o--------------------------------------------------------o
 
     //
     // This is a library of a few functions that make it easier to do

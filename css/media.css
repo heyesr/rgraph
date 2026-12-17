@@ -16,6 +16,7 @@
 @media screen and (width <= 1100px){
     div#front-page-download-buttons {
         grid-template-columns: repeat(2, 1fr);
+        max-width: 500px;
     }
 }
 
