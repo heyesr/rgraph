@@ -1,16 +1,16 @@
 
-Copyright (c) 2027 RGraph: Beautiful javascript charts for websites
+Copyright (c) 2026 RGraph: Beautiful javascript charts for websites
 
-Since January 2027, RGraph is licensed under the Open Source MIT
-license. Under this license you can use RGraph as much as you wish
-and change it, if required, to suit your needs. There are:
+Since December 2026, RGraph has been licensed under the Open Source
+MIT license. Under this license you can use RGraph as much as you
+wish and change it, if required, to suit your needs. There are:
   
-  o No requirements about embedding the software in your own,
-  o No requirements on how you can distribute the software
+  o No requirements about embedding the software in your own.
+  o No requirements on how you can distribute the software.
   o No requirements to pay anything.
 
-If you want to send me you thanks then have a look at the sponsor page
-here:
+If you want to send me your thanks then have a look at the sponsor
+page here:
 
           https://www.rgraph.net/sponsor.html
 
