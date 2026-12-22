@@ -45,6 +45,7 @@
             Modal.background.style.backgroundColor = '#cccc';
             Modal.background.style.opacity    = Number(Modal.properties.opacityStart);
             Modal.background.style.transition = Modal.properties.effectShowDuration + "ms opacity ease-out";
+            Modal.background.style.backdropFilter = "blur(3px)";
 
             Modal.container.appendChild(Modal.background);
 

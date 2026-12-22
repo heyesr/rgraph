@@ -661,8 +661,12 @@ div#front-page-heading h1 span {
 }
 
 div#front-page-heading span#subheading {
-    color: #666;
+    color: #766;
     font-style: italic;
+    max-width: 900px;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
 }
 div#infobox-container span.number {
     font-size: 100pt;
@@ -754,7 +758,8 @@ div#front-page-download-buttons {
     font-style: italic;
     font-size: 26pt;
     text-align: center;
-    display: grid;
+    display: flex;
+    justify-content: center;
     margin-left: auto;
     margin-right: auto;
     max-width: 1000px;
